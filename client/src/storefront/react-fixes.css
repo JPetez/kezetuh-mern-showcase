@@ -1,0 +1,5 @@
+/* The live stylesheets were written for a page whose parts sit straight inside <body>; React puts them
+   inside #root. The Studio's banner preview hides everything but #home-view at body level, so the same
+   rule is applied one level down instead. */
+html.offer-preview body > #root { display: block !important; }
+html.offer-preview #root > :not(#home-view) { display: none !important; }

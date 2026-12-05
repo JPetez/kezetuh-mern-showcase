@@ -1,0 +1,530 @@
+/* Shared Kezetuh palette: warm white, chocolate, cream, wine and muted gold. */
+:root{
+  --wine:#6c1e1f;--wine-deep:#5a1819;--ink:#382019;--dark:#382019;--cream:#fffcf8;--white:#fffcf8;
+  --gold:#b99658;--line:#e5d8c6;--border:#e5d8c6;--muted:#766052;
+  --pink:#f2e3e0;--peach:#f5ebdd;--berry:#f2e3e0;--olive:#49683e;
+  --paper:#ffffff;--panel:#f5ebdd;--wine-wash:#f4e8e6;--gold-wash:#f7efdf;
+  --gold-metal:linear-gradient(110deg,#94713b,#d5b77b 42%,#b99658 72%,#e0c58d);
+}
+
+.category-emoji{display:none;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-weight:400;font-style:normal}
+@media(max-width:760px){
+  .storefront-theme .categories{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0;padding:8px 0 22px;overflow:visible;justify-items:center}
+  .storefront-theme .categories button{display:grid;place-items:center;width:clamp(40px,11vw,56px);height:clamp(40px,11vw,56px);min-height:0;padding:0;border-radius:50%;border-width:1px;transition:background .2s,border-color .2s,box-shadow .2s}
+  .storefront-theme .categories .category-emoji{display:block;font-size:clamp(22px,6vw,28px);line-height:1}
+  .storefront-theme .categories .category-name{display:none}
+  .storefront-theme .categories button[aria-pressed=true]{box-shadow:0 0 0 3px #b9965845;border-color:var(--wine)}
+}
+@media(max-width:319px){.storefront-theme .categories{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}}
+*::-webkit-scrollbar{width:10px;height:10px}*::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background:transparent}*::-webkit-scrollbar-button{display:none;width:0;height:0}/* On a box with rounded corners the bar stops short of the corners, so the thumb never pokes past the curve. */:is(dialog,.table-wrap,.kz-pop,#assorted-choices)::-webkit-scrollbar-track{margin:14px}#nav-dialog::-webkit-scrollbar-track{margin:18px}*::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--wine) 34%,transparent);background-clip:padding-box;border:3px solid transparent;border-radius:99px;min-height:36px}*::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--wine) 60%,transparent);background-clip:padding-box}@supports not selector(::-webkit-scrollbar){html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--wine) 34%,transparent) transparent}}
+
+
+
+::selection{background:#e8d4b4;color:var(--ink)}
+body.storefront-theme,body.studio-theme{background:var(--cream);color:var(--ink)}
+.storefront-theme header,.storefront-theme footer{background:var(--cream);border-color:var(--line)}
+.storefront-theme .ribbon{background:linear-gradient(105deg,var(--wine-deep),var(--wine),var(--wine-deep));color:#fffcf8}
+.storefront-theme .wordmark,.storefront-theme .hero h1 em,.storefront-theme .eyebrow{color:var(--wine)}
+.storefront-theme .bag{background:var(--wine-wash);border-color:#dec8c4;color:var(--wine)}
+.storefront-theme .hero-main{background:var(--panel);box-shadow:10px 12px 0 #eadac0,0 20px 45px #38201912}
+.storefront-theme .hero .button,.storefront-theme .primary,.storefront-theme #floating-box{background:var(--wine);color:#fffcf8;box-shadow:0 6px 18px #6c1e1f1a}
+.storefront-theme .primary:hover,.storefront-theme .hero .button:hover{background:var(--wine-deep)}
+.storefront-theme .handnote{color:#795b39}
+.storefront-theme .ticker{background:var(--ink);color:#f5ebdd;border-block:1px solid #b99658}
+.storefront-theme .ticker b{color:#d5b77b}
+.storefront-theme .categories button:nth-child(n){background:var(--cream);border-color:var(--line);color:var(--ink)}
+.storefront-theme .categories button:hover{background:var(--panel);border-color:var(--gold)}
+.storefront-theme .categories button[aria-pressed=true]{background:var(--wine);color:#fff;border-color:var(--wine)}
+.storefront-theme .studio-layout,.storefront-theme .product,.storefront-theme .order-panel,.storefront-theme .details-panel{border-color:var(--line)}
+.storefront-theme .studio-layout,.storefront-theme .product-detail,.storefront-theme .product,.storefront-theme .order-panel{background:var(--paper)}
+.storefront-theme .stage-panel{background:var(--panel)}
+.storefront-theme .stage-top .pill{background:#fffcf8e6;border-color:#e8d8bf;color:#684b33}
+.storefront-theme .product-detail .eyebrow,.storefront-theme .size-heading>span{color:var(--wine)}
+.storefront-theme .product-detail>p{color:var(--muted)}
+.storefront-theme .sizes button{background:var(--paper);border-color:var(--line)}
+.storefront-theme .sizes button[aria-pressed=true]{background:var(--wine-wash);border-color:var(--wine);color:var(--wine)}
+/* every chosen button on the product page looks the same */
+.storefront-theme .product-detail .custom-units button[aria-pressed=true]{background:var(--wine-wash);border-color:var(--wine);color:var(--wine)}
+.storefront-theme .pack-note{background:var(--gold-wash);color:#654c2e;border:1px solid #e7d7bb}
+.storefront-theme select,.storefront-theme input,.storefront-theme textarea{background:var(--paper);border-color:var(--line);color:var(--ink)}
+.storefront-theme .product.selected{border-color:var(--wine)}
+.storefront-theme .preview-switch{background:var(--cream);border-color:#d8c39f}
+.storefront-theme .preview-switch button[aria-pressed=true]{background:var(--wine);color:#fff}
+.storefront-theme .quantity-total{border-color:#d9c7a9}
+.storefront-theme .quantity-total strong{color:var(--wine)}
+.storefront-theme .quantity-total span,.storefront-theme .portion-box figcaption,.storefront-theme .size-comparison-note{color:var(--muted)}
+.storefront-theme .order-strip{background:var(--panel);color:var(--ink);border-block:1px solid #dfcbaa}
+.storefront-theme .order-strip .eyebrow,.storefront-theme .order-strip em,.storefront-theme .strip-heart{color:var(--wine)}
+.storefront-theme .order-strip .light{background:var(--wine);color:#fff}
+.storefront-theme .details-panel{background:var(--panel)}
+.storefront-theme dialog{background:var(--cream);border-color:var(--line)}
+.storefront-theme .photo-dialog>img{background:var(--panel)}
+.storefront-theme .photo-dialog-caption p{color:var(--muted)}
+.storefront-theme .preview-note{color:var(--muted)!important}
+
+/* Studio uses the same quiet surfaces; operational status colours remain semantic. */
+.studio-theme .sidebar{background:var(--cream);color:var(--ink);border-color:var(--border)}
+.studio-theme .sidebar .brand,.studio-theme .mobile-brandbar strong{color:var(--wine)}
+.studio-theme .sidebar .brand span,.studio-theme .nav-label,.studio-theme .side-foot span,.studio-theme .mobile-brandbar span{color:var(--muted)}
+.studio-theme .sidebar nav a:nth-child(n){background:var(--panel);color:var(--ink);border-color:transparent}
+.studio-theme .sidebar nav a b{color:#87663a}
+.studio-theme .sidebar nav a:hover{border-color:var(--gold);background:var(--gold-wash)}
+.studio-theme .sidebar nav a[aria-current=page]{background:var(--wine);color:#fff;border-color:var(--wine)}
+.studio-theme .sidebar nav a[aria-current=page] b{color:#f0dcb8}
+.studio-theme .side-foot,.studio-theme .eyebrow,.studio-theme .business-brand h2,.studio-theme .business-brand>a{color:var(--wine)}
+.studio-theme .business-brand{background:linear-gradient(110deg,#f5ebdd,#fffcf8);border-color:#dcc6a3;box-shadow:inset 0 2px 0 #c8a96d}
+.studio-theme .business-brand p{color:var(--muted)}
+.studio-theme .metric:nth-child(n){background:var(--paper);border-color:var(--border)}
+.studio-theme .metric:nth-child(2){background:var(--panel)}
+.studio-theme .metric:nth-child(3){background:var(--wine-wash)}
+.studio-theme .metric:nth-child(4){background:var(--gold-wash)}
+.studio-theme .metric.feature{background:linear-gradient(125deg,var(--wine-deep),var(--wine));border-color:var(--wine);color:#fff}
+.studio-theme .metric .label,.studio-theme .metric small{color:var(--muted)}
+.studio-theme .metric.feature .label,.studio-theme .metric.feature small{color:#f1ded8}
+.studio-theme .panel,.studio-theme .product-card,.studio-theme .stall-card,.studio-theme tbody tr{background:var(--paper);border-color:var(--border)}
+.studio-theme .panel-head h2,.studio-theme td:first-child{color:var(--ink)}
+.studio-theme td,.studio-theme .dialog-head,.studio-theme .dialog-actions{border-color:var(--border)}
+.studio-theme td::before,.studio-theme td small{color:var(--muted)}
+.studio-theme .header-actions .secondary,.studio-theme .secondary,.studio-theme .small{background:var(--cream);border-color:var(--border);color:var(--ink)}
+.studio-theme .primary,.studio-theme .filters button.active,.studio-theme .catalog .product-card .actions button:first-child{background:var(--wine);border-color:var(--wine);color:#fff}
+.studio-theme .primary:hover{background:var(--wine-deep)}
+.studio-theme .secondary:hover,.studio-theme .small:hover{background:var(--gold-wash);border-color:var(--gold)}
+.studio-theme .filters button{background:var(--panel)}
+.studio-theme .catalog .product-card:nth-child(n) .body{background:var(--cream)}
+.studio-theme .size-edit-row:nth-child(n),.studio-theme .image-editor,.studio-theme .line-row,.studio-theme .hint,.studio-theme .date-tile,.studio-theme .stall-totals span:nth-child(n){background:var(--panel);border-color:var(--border);color:#654c36}
+.studio-theme .date-tile{color:var(--wine)}
+.studio-theme .warning{background:#fff4de;border-color:var(--gold);color:#694f25}
+.studio-theme input,.studio-theme select,.studio-theme textarea{background:var(--paper);border-color:var(--border);color:var(--ink)}
+.studio-theme .form-grid input:focus,.studio-theme .form-grid select:focus,.studio-theme .form-grid textarea:focus{border-color:var(--wine)}
+.studio-theme dialog,.studio-theme .dialog-head,.studio-theme .dialog-actions{background:var(--cream);border-color:var(--border)}
+.studio-theme .bar,.studio-theme .stockbar{background:#e9decd}
+.studio-theme .bar i.cost{background:var(--gold-metal)}
+.studio-theme .bar i.profit,.studio-theme .stockbar span{background:var(--olive)}
+.studio-theme .stockbar.low span{background:#b56536}
+.studio-theme .positive{color:#49683e}.studio-theme .negative,.studio-theme .error{color:#a52a38}
+.studio-theme .mobile-brandbar{background:#fffcf8f5;border-color:var(--border)}
+.studio-theme .mobile-brandbar .icon{background:var(--gold-wash);border-color:#d9c39d;color:var(--wine)}
+.studio-theme #nav-dialog{background:var(--cream);border-color:var(--border)}
+.studio-theme #nav-dialog .dialog-head{border-color:var(--border)}
+.studio-theme #nav-dialog h2{color:var(--wine)}
+.studio-theme #nav-dialog .icon{background:var(--gold-wash);border-color:var(--border)}
+.studio-theme #nav-dialog nav a:nth-child(n){background:var(--panel);border-color:var(--border);color:var(--ink)}
+.studio-theme #nav-dialog nav a b{color:#87663a}
+.studio-theme #mobile-sections a[aria-current=page]{background:var(--wine)!important;color:#fff!important}
+.studio-theme #mobile-sections a[aria-current=page] b{color:#f0dcb8}
+.studio-theme #nav-dialog>.secondary{background:var(--paper);border-color:var(--border)}
+
+/* Phone layouts reserve enough room for complete labels, not squeezed text. */
+@media(max-width:760px){
+  .storefront-theme :is(h1,h2,h3,h4),.studio-theme :is(h1,h2,h3){text-wrap:balance;overflow-wrap:normal;word-break:normal}
+  .storefront-theme :is(p,.preview-note),.studio-theme p{text-wrap:pretty}
+  .storefront-theme :is(.button,.bag,.categories button,.preview-switch button,.sizes button,.product-info button,.back-link),
+  .studio-theme :is(.primary,.secondary,.small,.danger,.pill,nav a){white-space:nowrap;flex-shrink:0;word-break:normal}
+  .storefront-theme header{gap:12px;padding:18px 16px}
+  .storefront-theme header nav{flex:none;gap:0}
+  .storefront-theme header .wordmark{font-size:clamp(2rem,9vw,2.35rem)}
+  .storefront-theme .bag{padding:10px 12px;gap:8px}
+  .storefront-theme .hero h1{font-size:clamp(2.5rem,10.2vw,4rem);line-height:1.12;letter-spacing:-1px}
+  .storefront-theme .hero p br{display:none}
+  .storefront-theme .hero .button{gap:10px;padding-inline:18px}
+  .storefront-theme .section-heading h2{font-size:clamp(2rem,8vw,3rem);line-height:1.15}
+  .storefront-theme .product-detail{padding:24px 18px}
+  .storefront-theme .product-detail h3{font-size:clamp(1.85rem,8vw,2.7rem);line-height:1.18}
+  .storefront-theme .preview-switch{max-width:100%;gap:2px;padding:3px}
+  .storefront-theme .preview-switch button{min-width:0;padding:12px 9px;font-size:15px}
+  .storefront-theme .sizes{display:flex;flex-wrap:wrap;gap:8px}
+  .storefront-theme .sizes button{flex:1 0 auto;padding:12px 14px;min-height:48px}
+  .storefront-theme .add-main{padding-inline:18px;gap:12px}
+  .storefront-theme .quantity-total{column-gap:12px;row-gap:8px;padding-inline:8px}
+  .storefront-theme .quantity-total>*{white-space:nowrap}
+  .storefront-theme .products{grid-template-columns:1fr}
+  .storefront-theme .product{display:block}
+  /* Let food photos set the frame height: no cover crop or contain letterboxing. */
+  .storefront-theme .product-image,.storefront-theme .product-photo-view,.storefront-theme .weight-stage{aspect-ratio:auto;min-height:0;height:auto;max-height:none}
+  .storefront-theme .product-image img,.storefront-theme #stage-poster,.storefront-theme .weight-product{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain!important;transform:none}
+  .storefront-theme .cart-item>img{height:auto;aspect-ratio:auto;object-fit:contain;align-self:start;mix-blend-mode:normal}
+  .storefront-theme .photo-dialog{overflow-y:auto}
+  .storefront-theme .photo-dialog>img{height:auto;max-height:none;aspect-ratio:auto}
+  .storefront-theme .product-info{padding:18px}
+  .storefront-theme .product-info h4{font-size:21px;line-height:1.3;overflow-wrap:normal;text-wrap:balance}
+  .storefront-theme .product-info>div{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 16px}
+  .storefront-theme .product-info button{padding:8px 0;min-height:44px}
+  .storefront-theme .order-strip h2{font-size:clamp(1.8rem,7.6vw,3rem);line-height:1.15}
+  .storefront-theme .order-strip .button{padding-inline:14px}
+  .storefront-theme .cart-line{flex-wrap:wrap;gap:8px}
+  .storefront-theme .cart-line h3{font-size:21px;line-height:1.3}
+  .storefront-theme #floating-box{display:flex;flex-wrap:wrap;gap:8px 12px;padding:14px 16px}
+  .storefront-theme #floating-box>span{white-space:nowrap}
+  .storefront-theme #floating-box>span:last-child{margin-left:auto}
+  .studio-theme{padding-bottom:0}
+  .studio-theme h1{font-size:2rem;line-height:1.2;letter-spacing:-.5px}
+  .studio-theme .business-brand{gap:12px}
+  .studio-theme .business-brand>img{width:64px;height:80px}
+  .studio-theme .business-brand h2{font-size:20px;line-height:1.25}
+  .studio-theme .business-brand .eyebrow{font-size:11px;letter-spacing:.7px;white-space:nowrap}
+  .studio-theme :is(.intro>.actions,.actions,.header-actions,.dialog-actions){flex-wrap:wrap}
+  .studio-theme .actions>*{flex:0 0 auto}
+  .studio-theme .intro>.actions>*{flex:1 0 auto}
+  .studio-theme .panel-head{flex-wrap:wrap;align-items:center;gap:12px}
+  .studio-theme .panel-head h2{font-size:1.45rem;line-height:1.3}
+  .studio-theme .empty h3{font-size:1.5rem}
+  .studio-theme .metrics{grid-template-columns:1fr}
+  .studio-theme .metric{display:block;padding:18px 20px}
+  .studio-theme .metric .label{display:block;font-size:15px}
+  .studio-theme .metric strong{max-width:none;text-align:left;margin:9px 0 6px;font-size:2rem;overflow-wrap:normal;word-break:normal}
+  .studio-theme .metric small{display:block;margin-top:0;text-wrap:pretty}
+  .studio-theme #editor .metrics{grid-template-columns:1fr!important}
+  .studio-theme .checklist a{font-size:15px;gap:8px;padding:14px 12px;white-space:nowrap}
+  .studio-theme .row-card .grow{flex-basis:100%}
+  .studio-theme .row-card:has(.date-tile) .grow{flex-basis:160px}
+  .studio-theme .row-card .small{min-height:44px}
+  .studio-theme .filterbar>div{flex:1 1 180px}
+  .studio-theme .filterbar>input{flex-basis:100%}
+  .studio-theme .catalog{grid-template-columns:1fr}
+  .studio-theme .product-card h3{font-size:22px;line-height:1.3}
+  .studio-theme .dialog-head h2{font-size:22px;line-height:1.3}
+  .studio-theme .dialog-actions>*{flex:1 0 auto}
+  .studio-theme .dialog-actions .primary{flex:1 0 auto}
+  .studio-theme .line-row{grid-template-columns:minmax(0,1fr)}
+  .studio-theme .line-row>div{grid-column:1/-1!important;min-width:0}
+  .studio-theme .check input{flex-shrink:0}
+  .studio-theme .stall-totals{grid-template-columns:1fr}
+  .studio-theme td{overflow-wrap:normal}
+}
+
+/* Keep controls intact at tablet and desktop breakpoints too. */
+.storefront-theme :is(.button,.sizes button,.product-info button),.studio-theme :is(.primary,.secondary,.small,.danger,nav a){white-space:nowrap;flex-shrink:0}
+.storefront-theme .sizes{display:flex;flex-wrap:wrap;gap:8px}
+.storefront-theme .sizes button{flex:1 0 auto}
+.storefront-theme .product-info>div{flex-wrap:wrap;gap:8px}
+@media(max-width:1000px) and (min-width:761px){
+  .storefront-theme .order-layout{grid-template-columns:1fr}
+  .storefront-theme .products{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .studio-theme .intro{flex-direction:column;align-items:stretch}
+  .studio-theme .intro>.primary{align-self:flex-start}
+}
+@media(max-width:760px){
+  .storefront-theme .order-page h1{font-size:clamp(2.1rem,8vw,3rem);line-height:1.2}
+  .storefront-theme .handnote{white-space:nowrap;font-size:18px;transform:none}
+  .storefront-theme .order-layout{grid-template-columns:minmax(0,1fr)}
+  .storefront-theme :is(.order-panel,.details-panel,.details-panel input){min-width:0;max-width:100%}
+  .storefront-theme .panel-heading{flex-wrap:wrap;gap:12px;align-items:center}
+  .storefront-theme .panel-heading h2{font-size:1.6rem;white-space:nowrap}
+  .storefront-theme .panel-heading a{white-space:nowrap;margin-left:auto}
+  .storefront-theme .cart-item{grid-template-columns:64px minmax(0,1fr);gap:12px}
+  .storefront-theme .cart-item>img{width:64px;height:80px}
+  .storefront-theme .cart-meta{text-wrap:balance}
+  .storefront-theme .details-panel .button{gap:12px;padding-inline:14px}
+}
+
+/* Studio: white page canvas, with bakery colours reserved for cards and controls. */
+body.studio-theme,.studio-theme .workspace,.studio-theme .sidebar,
+.studio-theme .workspace>header,.studio-theme .workspace>footer,
+.studio-theme .mobile-brandbar,.studio-theme #nav-dialog{background:#fff}
+.studio-theme .panel,.studio-theme .stall-card,.studio-theme .product-card,
+.studio-theme .catalog .product-card:nth-child(n) .body,
+.studio-theme .metric:nth-child(n){background:var(--panel);border-color:var(--border)}
+.studio-theme .metric:nth-child(3){background:var(--wine-wash)}
+.studio-theme .metric:nth-child(4){background:var(--gold-wash)}
+.studio-theme .metric.feature{background:linear-gradient(125deg,var(--wine-deep),var(--wine));border-color:var(--wine);color:#fff}
+.studio-theme .business-brand{background:var(--gold-wash)}
+.studio-theme tbody tr{background:var(--gold-wash)}
+.studio-theme .checklist a:nth-child(n){background:var(--gold-wash);border-color:var(--border)}
+.studio-theme .checklist a:nth-child(2){background:var(--wine-wash)}
+.studio-theme .catalog .product-card:nth-child(3n+2) .body{background:var(--wine-wash)}
+.studio-theme .catalog .product-card:nth-child(3n) .body{background:var(--gold-wash)}
+.studio-theme #nav-dialog .dialog-head{background:#fff}
+
+/* Phone-only branding centered independently of the menu button. */
+@media(max-width:760px){
+ .studio-theme .mobile-brandbar{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:8px}
+ .studio-theme .mobile-brandbar>a{grid-column:2;text-align:center;justify-self:center}
+ .studio-theme .mobile-brandbar>#mobile-menu{grid-column:1;grid-row:1}
+ .studio-theme .mobile-brandbar strong,.studio-theme .mobile-brandbar span{white-space:nowrap}
+}
+
+@media(max-width:760px){.storefront-theme .categories .category-emoji{display:grid;place-items:center;width:62%;height:62%;overflow:visible}.category-emoji img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}.storefront-theme .categories button{overflow:hidden}.storefront-theme .categories button[aria-pressed=true]{background:#f2e3e0}}
+
+@media(max-width:760px){
+.categories [data-category="chocolates"] img{transform:translate(0.745%,-0.770%) scale(1.24131)}
+.categories [data-category="cakes"] img{transform:translate(-1.221%,0.407%) scale(1.22966)}
+.categories [data-category="cupcakes"] img{transform:translate(1.420%,-1.505%) scale(1.36286)}
+.categories [data-category="dream"] img{transform:translate(-0.442%,-4.425%) scale(1.10973)}
+.categories [data-category="cookies"] img{transform:translate(0.090%,0.451%) scale(1.38628)}
+.categories [data-category="brownies"] img{transform:translate(-0.441%,-0.132%) scale(1.10327)}
+}
+
+/* Respect the square asset as the viewport narrows. */
+.storefront-theme .hero-main{height:auto;display:block}
+.studio-theme .line-row>*{min-width:0}
+.studio-theme .form-grid input,.studio-theme .form-grid select{max-width:100%}
+
+@media(min-width:761px){.studio-theme .order-line{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(65px,.6fr) minmax(85px,.8fr) 36px}.studio-theme .order-line>div:nth-of-type(5){grid-column:1/5}.studio-theme .order-line .remove-line{grid-column:5;grid-row:1}.studio-theme .recipe-row{grid-template-columns:minmax(0,2fr) minmax(90px,1fr) 36px}}
+
+.studio-theme .usage-row .small{grid-column:1/-1;justify-self:end}
+
+#new-enquiry{display:block;margin-top:12px;padding:10px 14px;border:1px solid var(--wine);border-radius:8px;color:var(--wine);font-size:15px;min-height:44px}
+
+/* Orders paused from the Studio: the menu stays open to browse, the order buttons rest. */
+#paused-note{padding:11px 16px;background:var(--wine-wash);color:var(--wine);border-bottom:1px solid var(--line);text-align:center;font-weight:700;font-size:14px;line-height:1.4}
+.orders-paused :where(.button.whatsapp,.button.email){opacity:.45;pointer-events:none}
+/* Floating box bar: a summary on the left (count badge, treats, total) and one clear button on the right. */
+.storefront-theme #floating-box{align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:12px;padding:9px 9px 9px 16px;min-height:60px;text-decoration:none;border:1.5px solid #d9ad5c;box-shadow:0 10px 28px #2a0f0f47,0 2px 6px #2a0f0f2e}
+.storefront-theme #floating-box .fb-sum{display:flex;align-items:center;gap:10px;min-width:0;white-space:nowrap}
+.storefront-theme #floating-box .bag-count{display:inline-grid;place-items:center;flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:#fffcf8;color:var(--wine);font-size:14px;font-weight:700}
+.storefront-theme #floating-box #floating-total{display:inline;font-weight:700}
+.storefront-theme #floating-box .fb-go{flex:0 0 auto;margin-left:auto;padding:11px 18px;border-radius:999px;background:#fffcf8;color:var(--wine);font-weight:700;white-space:nowrap}
+.storefront-theme #floating-box:hover .fb-go{background:#fff}
+
+/* The food photo is always shown whole. The square grows with the space beside the order panel but never taller than the panel is wide;
+   when the panel is taller (the Assorted box), the square is centred rather than stretched and cropped at the sides. */
+@media (min-width:761px){.stage-panel{container-type:inline-size}.stage-panel .product-photo-view{max-height:100cqw;margin-block:auto}}
+/* Phone: the food photo sits in the same square frame on every product and fills it edge to edge, whatever the photo's own shape. */
+@media (max-width:760px){.storefront-theme .stage-panel .product-photo-view{aspect-ratio:1}.storefront-theme .stage-panel #stage-poster{height:100%;aspect-ratio:1;object-fit:cover!important}}
+
+/* ---- Offers ---- */
+/* Discount badge: the theme colour (or the owner's Badge Colour) with cream wording. */
+.offer-badge{display:inline-block;background:var(--badge-bg,var(--wine));color:var(--badge-ink,#fffcf8);font-family:var(--sans);font-weight:700;font-size:12px;line-height:1.25;letter-spacing:.03em;padding:4px 10px;border-radius:999px;white-space:nowrap;text-transform:none;vertical-align:middle}
+.product-image .offer-badge{position:absolute;top:12px;left:12px;z-index:2;box-shadow:0 2px 8px #0002}
+#detail-category .offer-badge{font-size:11px;letter-spacing:.04em;padding:3px 9px;margin:-4px 0 -4px 10px}
+/* Old price struck through, quieter and before the new one. */
+.was{color:var(--muted,#7a6660);text-decoration:line-through;text-decoration-thickness:1.5px;font-weight:400;font-size:.78em;margin-right:6px;white-space:nowrap}
+.card-price .was{font-size:.86em}
+#detail-price .was{font-size:.6em;vertical-align:.18em}
+.cart-line strong .was{font-size:.82em}
+/* Festival banner, at the top of the home page. Its layout comes from the Offers page as classes: place-* (the picture behind,
+   left, right or above the words, or none), align-* / valign-* (where the words sit), panel-* (the see-through panel behind
+   words on a picture), height-*, and pics-* for the photos placed beside the words. */
+.offer-banner{--offer-h:400px;--offer-pad:34px;--pic:132px;max-width:1440px;margin:0 auto;padding:22px 6% 0}
+.offer-banner.height-short{--offer-h:300px;--offer-pad:24px}
+.offer-banner.height-tall{--offer-h:520px;--offer-pad:56px}
+.offer-banner[hidden]{display:none}
+.offer-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr);background:var(--offer-bg,#f6ecdf);border:1px solid color-mix(in srgb,var(--wine) 18%,transparent);border-radius:22px;overflow:hidden}
+.offer-banner.linked .offer-card{cursor:pointer}
+.offer-media{position:relative;min-height:0;background:color-mix(in srgb,var(--wine) 10%,transparent)}
+.offer-media img{display:block;width:100%;height:100%;object-fit:cover}
+.offer-banner.no-picture .offer-media{display:none}
+/* The picture beside or above the words. */
+.offer-banner.place-left .offer-card{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:var(--offer-h)}
+.offer-banner.place-right .offer-card{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:var(--offer-h)}
+.offer-banner.place-right .offer-media{order:2}
+.offer-banner.place-left .offer-media img,.offer-banner.place-right .offer-media img{position:absolute;inset:0}
+.offer-banner.place-top .offer-media img{height:calc(var(--offer-h) * .62)}
+/* The words, and the photos beside them. */
+.offer-body{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;gap:24px;padding:var(--offer-pad) 40px;min-width:0}
+.offer-words{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0;flex:1 1 auto}
+.offer-banner.align-centre .offer-words{align-items:center;text-align:center}
+.offer-banner.align-right .offer-words{align-items:flex-end;text-align:right}
+.offer-eyebrow{margin:0;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--wine)}
+.offer-title{margin:0;font-family:var(--serif);font-size:clamp(28px,3.4vw,46px);line-height:1.08;color:var(--ink)}
+.offer-message{margin:0;font-size:17px;line-height:1.5;color:var(--ink)}
+.offer-chips{display:flex;flex-wrap:wrap;gap:8px}
+.offer-banner.align-centre .offer-chips{justify-content:center}
+.offer-banner.align-right .offer-chips{justify-content:flex-end}
+.offer-chips:empty{display:none}
+.offer-chips .offer-badge{font-size:13px;padding:6px 12px}
+.offer-until{display:inline-block;font-size:13px;font-weight:600;line-height:1.25;padding:6px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--wine) 35%,transparent);color:var(--wine);white-space:nowrap}
+.offer-button{margin-top:4px}
+.offer-pics{display:none}
+.offer-banner.has-pics .offer-body{flex-direction:row;align-items:center}
+.offer-banner.has-pics.pics-left .offer-body{flex-direction:row-reverse}
+.offer-banner.has-pics.pics-above .offer-body{flex-direction:column-reverse;align-items:stretch}
+.offer-banner.has-pics.pics-below .offer-body{flex-direction:column;align-items:stretch}
+.offer-banner.has-pics .offer-pics{display:flex;flex:0 1 auto;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;min-width:0;max-width:56%}
+.offer-banner.has-pics.pics-above .offer-pics,.offer-banner.has-pics.pics-below .offer-pics{max-width:none}
+.offer-banner.has-pics.pics-above.align-left .offer-pics,.offer-banner.has-pics.pics-below.align-left .offer-pics{justify-content:flex-start}
+.offer-banner.has-pics.pics-above.align-right .offer-pics,.offer-banner.has-pics.pics-below.align-right .offer-pics{justify-content:flex-end}
+.offer-banner.pics-small{--pic:96px}
+.offer-banner.pics-large{--pic:178px}
+.offer-pic{position:relative;display:block;flex:0 1 var(--picw);width:var(--picw);min-width:0;aspect-ratio:1;border-radius:14px;overflow:hidden;border:3px solid #fffaf3;box-shadow:0 8px 20px rgb(40 16 10 / 24%);background:#fffaf3}
+.offer-pic img{display:block;width:100%;height:100%;object-fit:cover}
+.offer-banner.pics-landscape .offer-pic{flex-basis:calc(var(--picw) * 1.3);width:calc(var(--picw) * 1.3);aspect-ratio:4/3}
+.offer-banner.pics-portrait .offer-pic{aspect-ratio:3/4}
+.offer-banner.pics-round .offer-pic{border-radius:50%}
+.offer-banner.pics-stack .offer-pics{flex-direction:column;flex-wrap:nowrap}
+.offer-banner.pics-stack .offer-pic{flex:0 0 auto}
+.offer-banner.pics-grid .offer-pics{display:grid;grid-template-columns:repeat(2,var(--picw));justify-content:center}
+.offer-banner.pics-grid.pics-landscape .offer-pics{grid-template-columns:repeat(2,calc(var(--picw) * 1.3))}
+.offer-banner.pics-grid.pics-count-1 .offer-pics{grid-template-columns:auto}
+.offer-banner.pics-fan .offer-pics{flex-wrap:nowrap;gap:0}
+.offer-banner.pics-fan .offer-pic + .offer-pic{margin-left:calc(var(--picw) * -.24)}
+.offer-banner.pics-fan .offer-pic:nth-child(odd){transform:rotate(-6deg) translateY(4px)}
+.offer-banner.pics-fan .offer-pic:nth-child(even){transform:rotate(5deg) translateY(-4px)}
+.offer-banner.pics-fan .offer-pic:nth-child(2){z-index:2}
+.offer-banner.pics-fan .offer-pic:nth-child(3){z-index:3}
+.offer-banner.pics-fan .offer-pic:nth-child(4){z-index:4}
+
+/* The picture behind the words: it fills the card and the words sit on a soft see-through panel (dark under light wording,
+   cream under dark wording) placed by Words Position and Words Height, so they read on any picture. */
+.offer-banner.behind .offer-card{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;min-height:var(--offer-h);background:#2b1712}
+.offer-banner.behind .offer-media{position:absolute;inset:0}
+.offer-banner.behind .offer-body{width:min(640px,calc(100% - 64px));margin:36px 0;padding:26px 36px;border-radius:18px}
+/* Photos beside the words: the panel hugs the words and photos, so no empty stretch opens between them. */
+.offer-banner.behind.has-pics:not(.pics-above):not(.pics-below) .offer-body{width:auto;max-width:calc(100% - 64px)}
+.offer-banner.has-pics:not(.pics-above):not(.pics-below) .offer-body{gap:40px}
+.offer-banner.has-pics:not(.pics-above):not(.pics-below) .offer-words{flex:0 1 520px}
+/* Words to one side and up or down: wide screens only (on a phone the panel spans the banner). */
+@media(min-width:761px){
+ .offer-banner.behind.align-left .offer-card{justify-items:start}
+ .offer-banner.behind.align-left .offer-body{margin-left:5%}
+ .offer-banner.behind.align-left:not(.has-pics) .offer-body{width:min(560px,46%)}
+ .offer-banner.behind.align-right .offer-card{justify-items:end}
+ .offer-banner.behind.align-right .offer-body{margin-right:5%}
+ .offer-banner.behind.align-right:not(.has-pics) .offer-body{width:min(560px,46%)}
+ .offer-banner.behind.valign-top .offer-card{align-items:start}
+ .offer-banner.behind.valign-bottom .offer-card{align-items:end}
+}
+.offer-banner.behind.panel-on .offer-body{backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.offer-banner.behind.panel-on.ink-light .offer-body{background:rgba(30,12,9,.52)}
+.offer-banner.behind.panel-on.ink-dark .offer-body{background:rgba(255,249,240,.82)}
+.offer-banner.behind.panel-off.ink-light .offer-words{text-shadow:0 2px 14px rgb(0 0 0 / 70%)}
+.offer-banner.behind.panel-off.ink-dark .offer-words{text-shadow:0 1px 12px rgb(255 250 240 / 90%)}
+.offer-banner.ink-light .offer-eyebrow{color:#f4d9a1}
+.offer-banner.ink-light .offer-title,.offer-banner.ink-light .offer-message{color:#fff8ec}
+.offer-banner.ink-light .offer-until{color:#fff8ec;border-color:rgba(255,248,236,.6)}
+/* On a dark picture the wine badge and button would sink into it: a gold badge and a cream button stand out instead. */
+.offer-banner.ink-light .offer-chips .offer-badge{background:#f4d9a1;color:#3a1a12}
+.offer-banner.ink-light .offer-button{background:#fff8ec;color:var(--wine);box-shadow:none}
+
+@media(max-width:760px){
+ .offer-banner{--pic:88px;padding:14px 16px 0}
+ .offer-banner.pics-small{--pic:64px}
+ .offer-banner.pics-large{--pic:112px}
+ .offer-card{border-radius:18px}
+ .offer-banner.place-left .offer-card,.offer-banner.place-right .offer-card{grid-template-columns:minmax(0,1fr);min-height:0}
+ .offer-banner.place-right .offer-media{order:0}
+ .offer-banner.place-left .offer-media img,.offer-banner.place-right .offer-media img{position:static;aspect-ratio:16/10;height:auto}
+ .offer-banner.place-top .offer-media img{height:auto;aspect-ratio:16/9}
+ .offer-banner.place-top.height-short .offer-media img{aspect-ratio:16/7}
+ .offer-banner.place-top.height-tall .offer-media img{aspect-ratio:4/3}
+ .offer-body{padding:20px 18px 22px;gap:18px}
+ .offer-message{font-size:16px}
+ .offer-button{align-self:stretch;justify-content:space-between}
+ /* On a phone the photos go over or under the words, never beside them. */
+ .offer-banner.has-pics .offer-body,.offer-banner.has-pics.pics-below .offer-body{flex-direction:column;align-items:stretch}
+ .offer-banner.has-pics.pics-left .offer-body,.offer-banner.has-pics.pics-above .offer-body{flex-direction:column-reverse}
+ .offer-banner.has-pics .offer-pics{max-width:none;justify-content:center}
+ .offer-banner.pics-stack .offer-pics{flex-direction:row;flex-wrap:wrap}
+ .offer-banner.has-pics:not(.pics-above):not(.pics-below) .offer-body{gap:18px}
+ .offer-banner.has-pics:not(.pics-above):not(.pics-below) .offer-words{flex:0 0 auto}
+ .offer-banner.behind .offer-card{min-height:0;justify-items:center}
+ .offer-banner.behind .offer-body,.offer-banner.behind.align-left .offer-body,.offer-banner.behind.align-right .offer-body,.offer-banner.behind.has-pics:not(.pics-above):not(.pics-below) .offer-body{width:calc(100% - 44px);margin:58px 0;padding:20px 18px}
+ .offer-banner.behind.height-short .offer-body{margin:28px 0}
+ .offer-banner.behind.height-tall .offer-body{margin:96px 0}
+}
+
+/* Offers row in the menu: shown while the banner leads to several products. */
+.offer-emoji{border-radius:50%;background:var(--badge-bg,var(--wine));color:var(--badge-ink,#fffcf8)}
+.offer-emoji svg{display:block;width:58%;height:58%}
+
+/* Studio preview (/?offerPreview=1 in a frame): only the banner shows. */
+html.offer-preview body > :not(#home-view){display:none!important}
+html.offer-preview #home-view > :not(#offer-banner){display:none!important}
+html.offer-preview,html.offer-preview body{min-height:0;overflow:hidden}
+html.offer-preview .offer-banner{padding:14px 14px 14px}
+@media(max-width:760px){html.offer-preview .offer-banner{padding-bottom:14px}}
+/* Photo size: the owner's own size when set (phones get two thirds of it), else the Small / Medium / Large preset. */
+.offer-banner{--picw:var(--pic-own,var(--pic))}
+@media(max-width:760px){.offer-banner{--picw:var(--pic-own-phone,var(--pic))}}
+
+/* Free Design: every part sits where the owner put it, measured in parts of the banner (text sizes in parts of its width), so the
+   design looks the same on any screen. A computer layout and a phone layout each apply only on their own screens. */
+.offer-free-panel{display:none;border-radius:18px;pointer-events:none}
+@media(min-width:761px){
+ .offer-banner.free-d .offer-card{display:block;position:relative;aspect-ratio:var(--ratio-d,3);min-height:0;container-type:inline-size;grid-template-columns:none}
+ .offer-banner.free-d .offer-media{position:absolute;inset:0;display:block;min-height:0}
+ .offer-banner.free-d .offer-media img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+ .offer-banner.free-d :is(.offer-body,.offer-words,.offer-pics){display:contents}
+ .offer-banner.free-d [data-free]{position:absolute;left:calc(var(--dx,0) * 1%);top:calc(var(--dy,0) * 1%);width:calc(var(--dw,30) * 1%);rotate:calc(var(--dr,0) * 1deg);z-index:var(--dz,1);margin:0;max-width:none;flex:none;transform:none;align-self:auto;zoom:1;translate:none}
+ .offer-banner.free-d [data-free]:not([data-free^="pic"],[data-free="panel"]){font-size:calc(var(--dfs,2) * 1cqw);text-align:var(--da,left)}
+ .offer-banner.free-d .offer-chips{justify-content:var(--dj,flex-start)}
+ .offer-banner.free-d .offer-button{justify-content:var(--dj,center)}
+ .offer-banner.free-d .offer-free-panel{display:block;height:calc(var(--dh,40) * 1%)}
+ .offer-banner.free-d [data-free-doff]{display:none}
+}
+@media(max-width:760px){
+ .offer-banner.free-p .offer-card{display:block;position:relative;aspect-ratio:var(--ratio-p,.8);min-height:0;container-type:inline-size;grid-template-columns:none}
+ .offer-banner.free-p .offer-media{position:absolute;inset:0;display:block;min-height:0}
+ .offer-banner.free-p .offer-media img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+ .offer-banner.free-p :is(.offer-body,.offer-words,.offer-pics){display:contents}
+ .offer-banner.free-p [data-free]{position:absolute;left:calc(var(--px,0) * 1%);top:calc(var(--py,0) * 1%);width:calc(var(--pw,30) * 1%);rotate:calc(var(--pr,0) * 1deg);z-index:var(--pz,1);margin:0;max-width:none;flex:none;transform:none;align-self:auto;zoom:1;translate:none}
+ .offer-banner.free-p [data-free]:not([data-free^="pic"],[data-free="panel"]){font-size:calc(var(--pfs,4) * 1cqw);text-align:var(--pa,left)}
+ .offer-banner.free-p .offer-chips{justify-content:var(--pj,flex-start)}
+ .offer-banner.free-p .offer-button{justify-content:var(--pj,center)}
+ .offer-banner.free-p .offer-free-panel{display:block;height:calc(var(--ph,40) * 1%)}
+ .offer-banner.free-p [data-free-poff]{display:none}
+}
+.offer-banner:is(.free-d,.free-p) :is(.offer-chips .offer-badge,.offer-until){font-size:1em;padding:.45em .9em}
+.offer-banner.ink-light .offer-free-panel{background:rgba(30,12,9,.52);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.offer-banner.ink-dark .offer-free-panel{background:rgba(255,249,240,.82);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.offer-banner.no-picture .offer-free-panel{background:color-mix(in srgb,var(--wine) 8%,transparent)}
+.offer-banner.panel-off .offer-free-panel{background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+/* Studio preview, Free Design: the selected part's frame, handles and the centre guide. */
+.free-frame{position:absolute;z-index:40;box-sizing:border-box;border:2px solid #2f7de1;pointer-events:none;transform-origin:center}
+.free-frame i{position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid #2f7de1;pointer-events:auto;box-sizing:border-box}
+.free-frame i[data-h="e"]{right:-8px;top:calc(50% - 7px);cursor:ew-resize;border-radius:4px}
+.free-frame i[data-h="s"]{bottom:-8px;left:calc(50% - 7px);cursor:ns-resize;border-radius:4px}
+.free-frame i[data-h="se"]{right:-8px;bottom:-8px;cursor:nwse-resize}
+.free-frame i[data-h="rot"]{left:calc(50% - 7px);top:-30px;cursor:grab;background:#2f7de1}
+.free-frame i[data-h="rot"]::after{content:'';position:absolute;left:4px;top:12px;width:2px;height:14px;background:#2f7de1}
+.free-guide{position:absolute;z-index:39;background:#e1306c;pointer-events:none}
+html.free-editing .offer-banner [data-free]{cursor:move;user-select:none;-webkit-user-select:none}
+html.free-editing .offer-banner [data-free="panel"]{pointer-events:auto}
+/* Phones: the full-width button's words follow the banner's words (centred or right), and the wording breaks its lines without
+   leaving a word or two alone on the last line. */
+.offer-title,.offer-message{text-wrap:pretty}
+@media(max-width:760px){.offer-banner.align-centre:not(.free-p) .offer-button{justify-content:center}.offer-banner.align-right:not(.free-p) .offer-button{justify-content:flex-end}}
+
+/* The see-through box behind the words, as the owner set it: corners and blur always, the colour and opacity once chosen. */
+.offer-banner.behind .offer-body,.offer-free-panel{border-radius:var(--panel-radius,18px)}
+.offer-banner.behind.panel-on .offer-body,.offer-banner:is(.ink-light,.ink-dark) .offer-free-panel{backdrop-filter:blur(var(--panel-blur,5px));-webkit-backdrop-filter:blur(var(--panel-blur,5px))}
+.offer-banner.panel-own.behind.panel-on .offer-body,.offer-banner.panel-own .offer-free-panel{background:var(--panel-bg)}
+.offer-banner.panel-off .offer-free-panel{display:none!important}
+/* Studio preview: every part can be held and moved. */
+html.offer-preview .offer-banner [data-free]{cursor:pointer}
+html:is(.offer-preview,.site-editing).layout-editing .offer-banner [data-free]{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+html:is(.offer-preview,.site-editing).layout-editing .offer-banner [data-free]:active{cursor:grabbing}
+html.offer-preview .offer-banner [data-free="panel"]{pointer-events:auto}
+
+/* Studio: Edit The Storefront (the storefront in a frame): the text under the pointer and the text picked. */
+html.site-editing [data-kz-hover]{outline:2px dashed #2f7de1;outline-offset:3px;cursor:grab}
+html.site-editing [data-kz-picked]{outline:2px solid #2f7de1;outline-offset:3px}
+html.site-editing body *{-webkit-user-select:none;user-select:none}
+
+/* Studio previews: changes glide instead of jumping (colours, the box, sizes and places); a dragged part follows the pointer at once. */
+html:is(.offer-preview,.site-editing) .offer-banner :is(.offer-card,.offer-body,.offer-free-panel,.offer-pic,[data-free],.offer-words > *){transition:color .18s ease,background-color .18s ease,border-radius .18s ease,backdrop-filter .18s ease,opacity .18s ease,left .14s ease,top .14s ease,width .14s ease,rotate .14s ease,font-size .14s ease,zoom .14s ease,translate .14s ease}
+/* The storefront editor: every text's colour, size and place glide too (not while one is dragged). */
+html.site-editing body :is(h1,h2,h3,h4,p,a,button,span,label,strong,em,bdi,li,small,div){transition:color .18s ease,background-color .18s ease,zoom .14s ease,translate .14s ease,font-size .14s ease}
+html.free-dragging .offer-banner *{transition:none!important}
+
+/* The floating box bar steps aside while Add To Your Box is behind it. */
+#floating-box{transition:translate .25s ease,opacity .25s ease}
+#floating-box.fb-aside{translate:0 calc(100% + 40px);opacity:0;pointer-events:none}
+
+/* The festival picture fades in once loaded (no blank-then-pop on arrival). */
+.offer-banner .offer-media img{opacity:0;transition:opacity .35s ease}
+.offer-banner .offer-media img.is-ready{opacity:1}
+
+/* Text fitting and preview resizing must settle immediately, without competing transitions. */
+html.kz-fitting *{transition:none!important}
+html:is(.offer-preview,.site-editing) .offer-banner *{transition:none!important}
+.offer-banner .offer-media img{opacity:1;transition:none}
+
+html.offer-preview:not(.offer-preview-ready) body{visibility:hidden}
+
+/* The banner appears once, whole, when its pictures are in. */
+.offer-banner{transition:opacity .3s ease}
+.offer-banner.offer-arriving{opacity:0}
+
+/* One rhythm down the menu: heading → chips → product panel, and "Our menu" heading → cards → footnote, share one gap. */
+.storefront-theme #menu>.section-heading{margin-bottom:18px}
+.storefront-theme #menu>.listing-heading{margin-bottom:26px}
+.storefront-theme #menu>.menu-footnote{margin-top:26px}
+@media(max-width:760px){
+  .storefront-theme #menu>.section-heading{margin-bottom:14px}
+  .storefront-theme #menu>.listing-heading{margin-bottom:22px}
+  .storefront-theme #menu>.menu-footnote{margin-top:22px}
+}
+/* Checkout: the district picker is the same height and text size as the other boxes; both order buttons match. */
+.storefront-theme #order-form .kz-trigger:not(.kz-date){min-height:50px!important;padding-block:12px!important;font-size:17px!important;line-height:1.65!important}
+.storefront-theme #order-form .button.whatsapp{border:1px solid transparent}

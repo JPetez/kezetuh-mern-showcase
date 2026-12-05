@@ -1,0 +1,12 @@
+node_modules/
+client/dist/
+.env
+*.log
+.worker/
+.wrangler/
+.dev.vars
+
+server/uploads/
+backups/
+*.sql
+

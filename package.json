@@ -1,0 +1,24 @@
+{
+  "name": "kezetuh-mern",
+  "private": true,
+  "description": "Kezetuh Home Bakes storefront and Studio rebuilt on MongoDB, Express, React and Node.",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c yellow,magenta \"npm run dev -w server\" \"npm run dev -w client\"",
+    "demo": "concurrently -n api,web -c yellow,magenta \"npm run demo -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm start -w server",
+    "import:d1": "npm run import:d1 -w server",
+    "test": "npm test -w server",
+    "worker:build": "npm run build -w client && node server/scripts/build-worker.mjs",
+    "worker:db": "node --env-file-if-exists=.env server/scripts/db-demo.mjs",
+    "worker:dev": "wrangler dev --port 8790 --var MONGODB_URI:mongodb://127.0.0.1:27018/kezetuh --var STUDIO_DEV_EMAIL:studio@localhost"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "wrangler": "^4.148.0"
+  }
+}

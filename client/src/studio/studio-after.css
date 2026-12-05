@@ -1,0 +1,39 @@
+/* Generated from site-live/manage.html by scripts/studio-css.mjs. Do not edit; change the live Studio instead. */
+.box-studio-preview{--box-height:250px;min-height:0!important;height:380px;padding:16px;background:var(--panel-cream);border-radius:12px;margin-block:16px}.box-studio-preview .quantity-total{margin-top:12px}.box-studio-preview .mix-boxes{max-height:285px}.box-studio-preview .mix-box{max-width:250px}.box-studio-preview .mix-box-frame{max-height:250px}#choice-photos-box input[type=file]{max-width:100%}#choice-photos-box .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#choice-photos-box label{white-space:nowrap;font-size:14px}#choice-photos-box .kz-control{display:block;width:100%;min-width:0}#choice-photos-box .kz-trigger{width:100%!important;min-width:0!important;max-width:100%}#choice-photos-box .kz-trigger>span{font-size:14px}
+
+/* Keep scrollable form content between opaque, stationary header and actions. */
+html:has(#editor[open]),body:has(#editor[open]){overflow:hidden}
+#editor[open]{display:flex;flex-direction:column;overflow:clip;padding:0}
+#editor>.dialog-head{position:static;flex:none;margin:0;padding:var(--card-padding);background:var(--surface)}
+#editor #edit-form{display:flex;flex-direction:column;min-height:0;overflow:clip;padding:0}
+#editor #form-fields{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:var(--space-4) var(--card-padding) var(--space-6);scroll-padding-block:var(--space-4)}
+#editor #form-error{flex:none;margin:0;padding:var(--space-2) var(--card-padding)}
+#editor #form-error:empty{display:none}
+#editor #edit-form>.dialog-actions{position:static;flex:none;margin:0;padding:var(--space-4) var(--card-padding);background:var(--surface)}
+@media(max-width:600px){#editor>.dialog-head{padding-top:max(var(--space-4),env(safe-area-inset-top))}#editor #edit-form{flex:1}#editor #form-fields{flex:1}#editor #edit-form>.dialog-actions{padding-bottom:max(var(--space-4),env(safe-area-inset-bottom))}}
+.box-editor{display:grid;gap:var(--space-4)}
+.box-editor>*,.box-editor .versions,.box-editor .actions,.box-editor .field-note,.box-editor .box-studio-preview{margin:0}
+.box-editor .box-position-body,.box-editor .box-upload-body{display:grid;gap:var(--space-4);padding-top:var(--space-3)}
+.box-library{display:grid;gap:var(--space-3)}
+.box-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:var(--space-3)}
+.box-choice{display:grid;justify-items:center;gap:8px;min-width:0;padding:12px;white-space:normal;border:2px solid var(--border)}
+.box-choice img{width:100%;height:90px;object-fit:contain}.box-choice>span{display:block;max-width:100%;white-space:nowrap}.box-choice small{font-size:12px;font-weight:400}
+.box-choice[aria-pressed=true]{border-color:var(--wine);background:var(--panel-cream);color:var(--wine)}
+.box-nudges{display:flex;gap:var(--space-2)}.box-nudges button{width:44px;min-height:44px;padding:8px;font-size:20px}
+.box-studio-preview .mix-box-grid{cursor:grab;touch-action:none;user-select:none}.box-studio-preview .mix-box-grid:active{cursor:grabbing}.box-studio-preview .mix-box-grid:focus-visible{outline:2px dashed var(--wine);outline-offset:3px}
+.box-studio-preview{position:sticky;top:0;z-index:5;--box-height:190px;height:300px;overflow:hidden;background:var(--surface);box-shadow:0 8px 16px rgb(30 12 9 / 10%)}.box-studio-preview .mix-boxes{max-height:215px;scrollbar-width:none}.box-studio-preview .mix-boxes::-webkit-scrollbar{display:none}.box-studio-preview .mix-box-frame{max-height:190px!important}.box-studio-preview .quantity-total{margin-top:6px;padding:6px 8px;font-size:14px}.box-studio-preview .quantity-total strong{font-size:20px}
+.box-block-label{display:block;margin:0}
+.corner-controls{display:grid;gap:var(--space-3);margin-block:var(--space-4)}.corner-controls>*{margin:0}.corner-amount{max-width:220px}.corner-amount[hidden]{display:none}
+#choice-photos-box #box-upload[hidden]{display:none!important}
+.festival-pick>.actions{margin-block:var(--space-4)}.festival-group>.festival-tiles{margin-bottom:var(--space-4)}.festival-group>.secondary{margin-bottom:0}
+@media(max-width:700px){.box-studio-preview{--box-height:130px;height:235px;padding:10px}.box-studio-preview .mix-boxes{max-height:155px}.box-studio-preview .mix-box-frame{max-height:130px!important}.box-studio-preview .quantity-total{gap:8px;margin-top:2px;padding:4px;font-size:12px}.box-studio-preview .quantity-total strong{font-size:18px}}
+
+.delivery-editor{grid-column:1/-1}.delivery-rate-list{display:grid;gap:8px;margin-top:14px}.delivery-rate-row{display:grid;grid-template-columns:minmax(120px,1fr) auto auto minmax(145px,.8fr);align-items:center;gap:14px;padding:10px 12px;border:1px solid var(--line,#eadbd7);border-radius:12px;background:#fff}.delivery-rate-row>label{display:flex;align-items:center;gap:7px;margin:0;white-space:nowrap}.delivery-rate-row input[type=checkbox]{width:18px;height:18px;accent-color:var(--wine)}.delivery-rate-row .delivery-fee{display:grid;grid-template-columns:auto 1fr}.delivery-rate-row .delivery-fee input{min-height:38px}.delivery-rate-row strong{overflow-wrap:anywhere}@media(max-width:700px){.delivery-rate-row{grid-template-columns:1fr 1fr;gap:8px}.delivery-rate-row>strong{grid-column:1/-1}.delivery-rate-row .delivery-fee{grid-column:1/-1}}
+/* Uniform arrangement (2026-10-31 scan): one text size per button row, matching paired panels, even side gaps, equal phone tiles. */
+.actions:has(> .small) > .text-button{font-size:14px}
+.product-card .actions{align-items:center;min-height:60px}
+.overview-side > .checklist{margin-top:0}
+#main > .grid:not(:has(> .overview-side)){align-items:stretch}
+.offer-seg-field:has(> .pe-slide > [data-action="settings.reset"]){position:relative}
+.offer-seg-field > .pe-slide > [data-action="settings.reset"]{position:absolute;right:0;top:-7.5px}
+@media (max-width:767px){.actions > .small{min-height:var(--control-height)}.actions > .text-button:nth-child(odd):last-child{grid-column:1/-1;justify-self:center;width:auto}td[data-label="Actions"] > .actions{flex:1 1 auto}td[data-label="Actions"] > .actions > :where(button,a){flex:1 1 0;min-width:0;padding-inline:6px}}

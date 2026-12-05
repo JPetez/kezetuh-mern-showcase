@@ -1,0 +1,154 @@
+/* Photo-based portions: every visible piece is an individual food photograph. */
+.preview-switch{display:flex;background:#fff8ef;border:1px solid #e7cbb8;border-radius:30px;padding:4px;gap:4px;margin:18px 0 12px;align-self:center;width:min(100%,360px)}.preview-switch button{flex:1;border-radius:25px;padding:11px 14px;min-height:46px;font-size:15px;font-weight:600;transition:background .2s,box-shadow .2s}.preview-switch button[aria-pressed=true]{background:var(--wine);color:white;box-shadow:0 4px 13px #6c1e1f22}.quantity-preview{width:100%;min-height:360px;display:flex;flex-direction:column;justify-content:center;padding:18px 0 12px}.portion-boxes{display:grid;gap:18px;width:100%;align-items:center;justify-items:center}.portion-box{margin:0;width:min(100%,450px)}.portion-frame{position:relative;aspect-ratio:2/1.16;isolation:isolate}.small-box{max-width:290px}.small-box .portion-frame,.single-piece .portion-frame{aspect-ratio:1}.single-piece{max-width:235px}.packaging-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;filter:drop-shadow(0 12px 10px #6a3b2524);z-index:-1}.portion-grid{position:absolute;inset:10% 9%;display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));grid-template-rows:repeat(var(--rows),minmax(0,1fr));gap:2%;align-items:center;justify-items:center}.single-piece .portion-grid{inset:0}.portion-piece{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 2px #46231225);animation:piece-arrive .32s both;animation-delay:var(--arrival)}.portion-box figcaption{text-align:center;font-size:14px;font-weight:600;color:#7c4936;margin-top:13px}.two-boxes .portion-box{max-width:380px}.quantity-total{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:25px;padding:14px 17px;border-top:1px solid #cfae8d66;font-size:16px}.quantity-total strong{font:600 24px Georgia,serif;color:var(--wine)}.quantity-total span{color:#79513d}.weight-stage{height:320px;display:flex;align-items:center;justify-content:center;overflow:hidden}.weight-product{width:100%;height:100%;object-fit:contain;border-radius:18px}.size-comparison-note{font-size:13px;text-align:center;color:#805d49;margin-top:8px}.quantity-preview[data-kind=weight]{min-height:420px}.quantity-preview+.product-photo-view{margin-top:0}.stage-panel:has(.quantity-preview:not([hidden])) .stage-bottom{display:none}@keyframes piece-arrive{from{opacity:0;transform:translateY(9px) scale(.95)}to{opacity:1;transform:none}}@media(min-width:1200px){.two-boxes{grid-template-columns:1fr 1fr;gap:12px}.two-boxes .portion-frame{aspect-ratio:1.9/1.18}.two-boxes .portion-box figcaption{font-size:14px}}@media(max-width:760px){.quantity-preview{padding:10px 0;min-height:335px}.preview-switch{margin-top:16px;width:100%}.preview-switch button{font-size:15px;min-height:48px}.small-box{max-width:250px}.two-boxes{gap:20px}.portion-grid{inset:10% 8%;gap:1%}.portion-box figcaption{font-size:15px;margin-top:10px}.quantity-total{margin-top:20px;font-size:16px}.quantity-total strong{font-size:24px}.weight-stage{height:285px}.quantity-preview[data-kind=weight]{min-height:360px}.size-comparison-note{font-size:14px}.single-piece{max-width:215px}}@media(prefers-reduced-motion:reduce){.portion-piece{animation:none}.weight-product{transition:none}}
+
+.pack-count-12 .portion-frame{aspect-ratio:4/3}.pack-count-6 .portion-frame{aspect-ratio:3/2}
+
+/* Overhead brownie squares fill the photographed box with fine cut gaps. */
+.quantity-preview[data-group="brownies"] .portion-grid{gap:2px;align-items:stretch;justify-items:stretch}
+.quantity-preview[data-group="brownies"] .small-box .portion-frame{aspect-ratio:1}
+.quantity-preview[data-group="brownies"] .small-box .portion-grid{inset:11.4% 10.6% 9.8%}
+.quantity-preview[data-group="brownies"] .large-box .portion-frame{aspect-ratio:1.52862}
+.quantity-preview[data-group="brownies"] .large-box .portion-grid{inset:16.15% 5.45% 15.75%}
+.quantity-preview[data-group="brownies"] .portion-piece{object-fit:cover;filter:none;animation:none;border-radius:6%;min-width:0;min-height:0;border:0;outline:.5px solid #40221466;outline-offset:-.5px}
+
+.quantity-preview[data-group="brownies"] .big-box{max-width:440px}/* Chocolate on its display board. The board keeps its own shape; bars and slabs are placed on it by the script, to scale. */
+.choc-stage{position:relative;width:min(100%,var(--fit,340px));margin:0 auto}
+.choc-stage.square{aspect-ratio:1000/979}
+.choc-stage.wide{aspect-ratio:1400/597;width:min(100%,520px)}
+.choc-board{position:absolute;inset:0;width:100%;height:100%;display:block}
+.choc-area{position:absolute;inset:10%}
+.choc-stage.wide .choc-area{inset:13% 6%}
+.choc-item{position:absolute;object-fit:contain;filter:drop-shadow(0 3px 3px #3a1d0e3d);animation:piece-arrive .32s both;animation-delay:var(--arrival)}
+@media(prefers-reduced-motion:reduce){.choc-item{animation:none}}
+/* Whole slab: one uncut bake fills the box where the cut pieces would sit. No gaps, no cut lines. */
+.portion-slab{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:cover;border-radius:2.4%;outline:.5px solid #40221466;outline-offset:-.5px}
+.quantity-preview[data-group="brownies"] .big-box .portion-frame{aspect-ratio:1}.quantity-preview[data-group="brownies"] .big-box .portion-grid{inset:11.4% 10.6% 9.8%}
+
+/* Overhead cupcakes fit closely into a lined box, with square grid cells. */
+.quantity-preview[data-group="cupcakes"] .portion-frame{aspect-ratio:var(--columns)/var(--rows)}
+.quantity-preview[data-group="cupcakes"] .portion-grid{inset:11.4% 10.6% 9.8%;gap:2px;align-items:stretch;justify-items:stretch}
+.quantity-preview[data-group="cupcakes"] .single-piece .portion-grid{inset:0}
+.quantity-preview[data-group="cupcakes"] .portion-piece{object-fit:contain;filter:none;animation:none;min-width:0;min-height:0}
+/* Each weight uses its own photo at the same useful viewing size. */
+.weight-stage{height:auto;aspect-ratio:1;max-height:440px;width:min(100%,440px);align-self:center;border-radius:20px}
+.weight-product{width:100%;height:100%;object-fit:cover;transform:none}
+@media(max-width:760px){.weight-stage{max-height:none;width:100%}.quantity-preview[data-kind="weight"]{min-height:0}}
+/* Cookies use the same straight overhead, tightly packed view as cupcakes. */
+.quantity-preview[data-group="cookies"] .portion-frame{aspect-ratio:var(--columns)/var(--rows)}
+.quantity-preview[data-group="cookies"] .large-box .portion-grid{inset:11.4% 10.6% 9.8%;gap:2px;align-items:stretch;justify-items:stretch}
+.quantity-preview[data-group="cookies"] .portion-piece{object-fit:contain;filter:none;animation:none;min-width:0;min-height:0}
+/* Desktop: the preview panel keeps one height whatever size is chosen; larger boxes are drawn smaller to fit. */@media(min-width:761px){.quantity-preview[data-group="brownies"] .big-box{max-width:var(--fit,290px)}.quantity-preview:not([data-kind=weight]){min-height:437px}.quantity-preview:is([data-group="cupcakes"],[data-group="cookies"]) .portion-frame{max-width:calc(var(--fit,290px)*var(--columns)/var(--rows));margin-inline:auto}.two-boxes{grid-template-columns:1fr 1fr;gap:12px}}
+/* Customer-configured assortments and fruit cakes */
+#fruit-wrap{margin-top:16px}#fruit-wrap label{display:block;margin-bottom:8px}#fruit-option{width:100%;min-height:48px;font-size:16px}
+#assorted-wrap{border:0;padding:0;margin:24px 0 16px;min-width:0}
+#assorted-wrap legend{font-weight:600;font-size:16px;padding:0}
+#assorted-count{font-size:14px;margin:8px 0 12px;color:#73646c}
+#assorted-editor{border:1px solid #eadee3;border-radius:12px;background:#fffcf8;overflow:clip}
+#assorted-editor summary{min-height:44px;padding:10px 16px;color:var(--wine);font-weight:600;cursor:pointer}
+#assorted-editor summary:focus-visible,.mix-stepper button:focus-visible,.mix-clear:focus-visible{outline:2px solid var(--wine);outline-offset:-3px}
+.mix-hint{font-size:14px;line-height:1.5;margin:0;padding:0 12px 12px;color:#73646c}
+#assorted-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 12px;max-height:312px;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.mix-choice{display:grid;grid-template-columns:32px minmax(0,1fr);align-items:center;gap:8px;min-width:0;background:white;border:1px solid #eadee3;border-radius:10px;padding:8px}
+.mix-choice>img{width:32px;height:32px;object-fit:cover;border-radius:6px}
+.mix-choice>span{font-size:12px;font-weight:600;line-height:1.4;min-width:0}
+.mix-stepper{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:0}
+.mix-stepper button{width:44px;height:44px;flex:none;border:1px solid #eadee3;border-radius:10px;color:var(--wine);font-size:20px;background:white}
+.mix-stepper button:disabled{opacity:.35;cursor:default}
+.mix-stepper output{min-width:20px;text-align:center;font-variant-numeric:tabular-nums}
+.mix-clear{min-height:44px;padding:8px 12px;color:var(--wine);text-decoration:underline;margin:8px 12px}
+.portion-empty{width:100%;height:100%;border:1px dashed #b99658;border-radius:6%;background:#fffcf899}
+.add-main:disabled{opacity:.5;cursor:not-allowed}
+.product-detail:has(#assorted-wrap:not([hidden])){min-width:0}
+.studio-layout{align-items:start}
+.cart-meta{overflow-wrap:anywhere}
+@media(max-width:420px){#assorted-choices{grid-template-columns:1fr;padding:0 8px}.mix-choice{display:grid;grid-template-columns:32px minmax(0,1fr) 108px;padding:8px;gap:8px}.mix-choice>span{font-size:14px}.mix-stepper{grid-column:3;flex:none;width:108px}.mix-choice>img{width:32px;height:32px}}
+
+/* Keep Edit Mix visible below the pinned phone preview until its own section ends. */
+@media(max-width:760px){.product-detail #assorted-editor>summary{position:sticky;top:clamp(190px,32svh,250px);z-index:7;background:#fffcf8;box-shadow:0 3px 8px #62352312}}
+/* One compact pinned preview on phones; product settings remain in the document flow. */
+@media(max-width:760px){
+  .studio-layout:has(> .stage-panel > #quantity-preview:not([hidden])){display:block!important;min-height:0;overflow:visible!important;align-items:start}
+  .studio-layout:has(> .stage-panel > #quantity-preview:not([hidden])) > .stage-panel{position:sticky!important;top:0!important;z-index:8;align-self:start;height:clamp(190px,32svh,250px);min-height:190px;overflow:hidden;padding:8px 14px;border-radius:0 0 14px 14px;box-shadow:0 8px 22px #62352314}
+  .studio-layout:has(> .stage-panel > #quantity-preview:not([hidden])) .stage-top{display:none}
+  .studio-layout:has(> .stage-panel > #quantity-preview:not([hidden])) .preview-switch{flex:none;width:min(100%,340px);margin:0 auto 3px;padding:3px}
+  .studio-layout:has(> .stage-panel > #quantity-preview:not([hidden])) .preview-switch button{min-height:34px;padding:5px 10px;font-size:13px}
+  .studio-layout:has(> .stage-panel > #quantity-preview:not([hidden])) .quantity-preview{flex:1;min-height:0;height:calc(100% - 42px);max-height:none;overflow:hidden;padding:0;justify-content:flex-start}
+  .studio-layout:has(> .stage-panel > #quantity-preview:not([hidden])) .quantity-fit-content{transform-origin:top center}
+  .studio-layout:has(> .stage-panel > #quantity-preview:not([hidden])) .quantity-preview[data-kind=weight]{min-height:0}
+  .studio-layout:has(> .stage-panel > #quantity-preview:not([hidden])) .weight-stage{height:100%;max-height:none}
+  .studio-layout:has(> .stage-panel > #quantity-preview:not([hidden])) .quantity-total{margin-top:7px;padding:6px 8px;font-size:12px;gap:8px}
+  .studio-layout:has(> .stage-panel > #quantity-preview:not([hidden])) .quantity-total strong{font-size:18px}
+  .studio-layout:has(> .stage-panel > #quantity-preview:not([hidden])) .portion-box figcaption{font-size:11px;margin-top:4px}
+  .studio-layout:has(> .stage-panel > #quantity-preview:not([hidden])) .portion-boxes{gap:6px}
+}
+/* Custom amount: one box shaped to the number of pieces, so a single piece fills its box. */
+.quantity-preview .custom-box .portion-frame{aspect-ratio:var(--columns)/var(--rows);max-width:calc(250px*var(--columns)/var(--rows));margin-inline:auto}
+.quantity-preview .custom-box .portion-grid{inset:11.4% 10.6% 9.8%;gap:2px;align-items:stretch;justify-items:stretch}
+.quantity-preview .custom-box .portion-piece{min-width:0;min-height:0}
+@media(min-width:761px){.quantity-preview .custom-box .portion-frame{max-width:calc(var(--fit,290px)*var(--columns)/var(--rows))}}
+/* More than 16 custom pieces: the boxes sit side by side. */
+.portion-boxes.two-boxes{grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.portion-boxes.two-boxes .portion-box figcaption{font-size:12px}
+.quantity-preview[data-group="brownies"] .portion-boxes.two-boxes .portion-box{width:100%;max-width:var(--fit,290px);justify-self:center}
+/* A new box after every 16 pieces, with no upper count: the boxes shrink to share the same space. */
+.portion-boxes.box-grid{grid-template-columns:repeat(var(--narrow),minmax(0,1fr));gap:8px}
+.portion-boxes.many-boxes{gap:5px}
+.portion-boxes.many-boxes .portion-box figcaption{display:none}
+@media(min-width:761px){.portion-boxes.box-grid{grid-template-columns:repeat(var(--wide),minmax(0,1fr));--box:calc(((var(--fit,290px) + 33px) - (var(--wide-rows) - 1)*8px)/var(--wide-rows))}
+.quantity-preview[data-group="brownies"] .portion-boxes.box-grid .portion-box{max-width:min(var(--fit,290px),calc(var(--box) - 33px))}
+.quantity-preview[data-group="brownies"] .portion-boxes.many-boxes .portion-box{max-width:min(var(--fit,290px),var(--box))}}
+/* Desktop: when the product panel is taller than usual (a mix editor, a long description), the picture grows to fill it instead of leaving a gap underneath. */
+@media(min-width:761px){.stage-panel .quantity-preview:not([hidden]){flex:1 1 438px;min-height:438px;container-type:size}
+.stage-panel .quantity-preview>*{--fit:max(290px,calc(100cqh - 148px))}
+.stage-panel .product-photo-view{flex:1 1 396px;width:auto;height:auto;min-height:396px;align-self:center}}
+@media(min-width:761px){.stage-panel .quantity-preview .portion-boxes:not(.two-boxes) .small-box{max-width:var(--fit,290px)}}
+
+/* Baking and nuts side by side, so picking nuts never adds a row to the panel. */.option-row{display:flex;gap:12px;margin-top:16px}.option-row:not(:has(>div:not([hidden]))){display:none}.option-row>div{flex:1 1 0;min-width:0}.option-row>#option-wrap{margin-top:0}#addin-wrap label{display:block;margin-bottom:6px;font-size:15px}
+/* The brownie each Assorted piece is baked on. */#assorted-choices{align-items:start}.mix-choice{align-content:start}.mix-bases{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}.mix-bases>.kz-control,.mix-bases>select{flex:0 0 auto;width:auto;min-width:100px}.mix-bases .kz-trigger{min-height:36px;padding:4px 10px;font-size:13px;border-radius:8px}.mix-bases .kz-trigger>span{overflow:visible}.mix-bases select{min-height:36px;font-size:13px}@media(max-width:420px){.mix-bases{display:grid;grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;flex:none}.mix-bases>.kz-control,.mix-bases>select{width:100%;min-width:0;flex:none}}
+
+/* A slab box has no caption under it: the caption's space (24.8px + 10px gap) sits half above and half below instead, so switching between Cut pieces and Whole slab keeps the panel the same height. */
+.quantity-preview .slab-box{padding-block:17.4px}
+.quantity-preview .portion-boxes.many-boxes .slab-box{padding-block:0}
+/* The count and the detail beside it sit on one baseline (different sizes, so centring them left the small text floating high). */
+.quantity-total{align-items:baseline}
+.quantity-preview .portion-boxes.slab-fit .slab-box{padding-block:0}
+
+/* Saved Assorted packaging uses the original image shape and an editable inner grid. */
+.mix-boxes{display:grid;grid-template-columns:repeat(var(--mix-cols,1),minmax(0,1fr));align-items:center;justify-items:center;gap:12px;width:100%;overflow:visible}
+.mix-box{width:100%;max-width:310px;margin:0}.mix-box:only-child{grid-column:1/-1}.mix-box-frame{position:relative;width:100%;max-height:295px;margin:auto}.mix-packaging{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.mix-box-grid{position:absolute;display:grid;align-items:center;justify-items:center}.mix-box-grid>img{width:100%;height:100%;min-width:0;min-height:0;object-fit:contain}.mix-box figcaption{text-align:center;font-size:13px;margin-top:8px;color:#79513d}@media(max-width:760px){.mix-box{max-width:270px}}
+
+.mix-box-frame{width:min(100%,calc(var(--box-height,295px) * var(--box-ratio,1)));aspect-ratio:var(--box-ratio,1);max-height:none!important}.mix-box-grid .portion-piece{animation:none}
+
+.quantity-preview[data-group="brownies"] .mix-box-grid .portion-piece{object-fit:contain;outline:none;border-radius:0}
+
+/* Owner-set corners apply to regular brownies, Assorted pieces and whole slabs. */
+.quantity-preview[data-group="brownies"] .portion-piece,.quantity-preview[data-group="brownies"] .portion-empty{border-radius:var(--piece-corner,6%)}
+.quantity-preview[data-group="brownies"] .portion-slab{border-radius:var(--slab-corner,2.4%)}
+
+.quantity-preview[data-group="brownies"] .mix-box-grid .portion-piece{border-radius:var(--piece-corner,0%)}
+/* The Mixed box: the same look as the Assorted mix, its kinds side by side. */
+#mixed-wrap{border:0;padding:0;margin:24px 0 16px;min-width:0}
+#mixed-wrap legend{font-weight:600;font-size:16px;padding:0}
+#mixed-count{font-size:14px;margin:8px 0 12px;color:#73646c}
+#mixed-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px}
+@media(max-width:420px){#mixed-choices{grid-template-columns:1fr}}
+/* Mixed box, tighter, so Add To Your Box stays in view: smaller margins and steppers; the size note is left out (Your Mix already counts the pieces). */
+#mixed-wrap{margin:14px 0 10px}
+#mixed-count{margin:4px 0 8px}
+#mixed-choices .mix-choice{padding:6px 8px;gap:6px}
+#mixed-choices .mix-stepper button{width:36px;height:36px;font-size:18px}
+.product-detail:has(#mixed-wrap:not([hidden])) #pack-note{display:none}
+#mixed-choices.many{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));max-height:330px;overflow-y:auto;overscroll-behavior:contain}
+#mixed-editor{border:1px solid #eadee3;border-radius:12px;background:#fffcf8;overflow:clip}
+#mixed-editor>summary{display:flex;align-items:center;gap:8px;list-style:none;min-height:44px;padding:10px 16px;color:var(--wine);font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#mixed-editor>#mixed-choices{padding:0 8px 14px}
+#mixed-choices .mix-group{grid-column:1/-1;border:1px solid #eadee3;border-radius:10px;background:#fff;min-width:0}
+#mixed-choices .mix-group>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:52px;padding:14px 16px;line-height:1.25;font-weight:600;color:var(--wine);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#mixed-editor>summary::-webkit-details-marker{display:none}
+#mixed-editor>summary::before,#mixed-choices .mix-group>summary::before{content:'';width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .2s;flex:none}
+#mixed-editor[open]>summary::before,#mixed-choices .mix-group[open]>summary::before{transform:rotate(45deg)}
+#mixed-choices .mix-group>summary::-webkit-details-marker{display:none}
+#mixed-choices .mix-group>summary small{margin-left:auto;font-size:12px;font-weight:500;color:#73646c;white-space:nowrap}
+.mix-group-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px;padding:0 8px 8px}
+@media(max-width:420px){#mixed-choices.many,.mix-group-list{grid-template-columns:1fr}}
+.mix-name{display:grid;min-width:0;line-height:1.25}.mix-name>b{display:block;white-space:nowrap;overflow:hidden;font-weight:600}.mix-name>b.two{white-space:normal;text-wrap:pretty}.mix-name>small{font-size:11px;font-weight:500;color:#73646c;white-space:nowrap}
